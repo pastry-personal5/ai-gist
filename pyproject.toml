@@ -1,0 +1,18 @@
+[project]
+name = "ai-gist"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+# Limit Python to current stable versions (3.12 is what you're using)
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "google-auth>=2.49.1",
+    "gspread>=6.2.1",
+    "torch>=2.2.2",
+    "pandas<3.0",    # Pin Pandas to stay compatible with NumPy 1.x
+    "numpy<2",  # This is the fix
+    "loguru>=0.7.3",
+]
+
+[tool.uv]
+required-environments = ["sys_platform == 'darwin' and platform_machine == 'x86_64'"]
