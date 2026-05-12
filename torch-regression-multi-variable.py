@@ -9,6 +9,7 @@ import gspread
 import pandas as pd
 from google.oauth2.service_account import Credentials
 
+
 def trim_percent_postfix_if_needed(value):
     if isinstance(value, str) and value.endswith('%'):
         return value[:-1]
@@ -67,12 +68,12 @@ def main():
     do_simple_linear_regression(stock_change_0, stock_change_1, stock_change_2)
 
 def do_simple_linear_regression(stock_change_0: list, stock_change_1: list, stock_change_2: list):
-    # 데이터
+    # Data.
     x1_train = torch.FloatTensor(stock_change_0)
     x2_train = torch.FloatTensor(stock_change_2)
     y_train = torch.FloatTensor(stock_change_1)
 
-    # 모델 초기화
+    # Initialze the model.
     W1 = torch.zeros(1, requires_grad=True)
     W2 = torch.zeros(1, requires_grad=True)
     b = torch.zeros(1, requires_grad=True)
@@ -81,7 +82,7 @@ def do_simple_linear_regression(stock_change_0: list, stock_change_1: list, stoc
     nb_epochs = 2000 # 원하는만큼 경사 하강법을 반복
     for epoch in range(nb_epochs + 1):
 
-        # H(x) 계산
+        # Calculate H(x)
         hypothesis = x1_train * W1 + x2_train * W2  + b
 
 
@@ -89,20 +90,16 @@ def do_simple_linear_regression(stock_change_0: list, stock_change_1: list, stoc
         # MSE
         cost = torch.mean((hypothesis - y_train) ** 2)
 
-        # cost로 H(x) 개선
+        # Using cost, calculate H(x)
         optimizer.zero_grad()
         cost.backward()
         optimizer.step()
 
-        # 100번마다 로그 출력
+        # Logging every 100 epochs
         if epoch % 100 == 0:
             print('Epoch {:4d}/{} W1: {:.3f}, W2: {:.3f}, b: {:.3f} Cost: {:.6f}'.format(
                 epoch, nb_epochs, W1.item(), W2.item(), b.item(), cost.item()
             ))
-
-
-
-
 
 if __name__ == "__main__":
     main()
